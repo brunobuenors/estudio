@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1b1322">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Estúdio">
+<title>Estúdio Agnes</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icone-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* VOICE: estúdio de bolso, direto e calmo; tudo em português.
+   IDEA: uma claquete/mesa de corte — rolos de filme organizados por canal e episódio.
+   PICTURE: a própria galeria em grade de fotogramas é a imagem principal.
+   COLOUR and TYPE: berinjela profundo, coral de claquete, verde-água de apoio; Figtree.
+   LAYOUT: barra de canais no topo, três abas (Galeria, Criar, Fila), coluna única no celular. */
+:root{color-scheme:dark;--bg:#1b1322;--card:#271c30;--line:#3a2c45;--ink:#f3ece8;--mute:#b3a3b4;--acc:#ff6b57;--acc-ink:#2a0f0a;--sup:#4fd1c5;--ok:#4fd1c5;--warn:#ffb547;--bad:#ff8274}
+@media (prefers-color-scheme:light){:root{color-scheme:light;--bg:#f6f1ee;--card:#ffffff;--line:#e4d9d3;--ink:#22171f;--mute:#76666f;--sup:#11877e;--ok:#11877e;--warn:#b26a00;--bad:#c2352a}}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sup);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);padding:calc(env(safe-area-inset-top) + 10px) max(4vw,14px) 0;border-bottom:1px solid var(--line)}
+.marca{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.marca h1{font-size:22px;line-height:1.05;margin:0;font-weight:800;display:flex;align-items:center;gap:9px}
+.marca svg{width:30px;height:30px;flex:none}
+.icone-btn{background:none;border:1px solid var(--line);border-radius:12px;min-width:44px;height:44px;padding:0 12px;color:var(--mute)}
+.canais{display:flex;gap:8px;overflow-x:auto;padding:12px 0;scrollbar-width:none}
+.canais::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;min-height:42px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--acc-ink);font-weight:600}
+.abas{display:flex;gap:4px}
+.aba{flex:1;background:none;border:0;border-bottom:3px solid transparent;padding:10px 4px 9px;min-height:44px;color:var(--mute);font-weight:600}
+.aba[aria-selected=true]{color:var(--ink);border-color:var(--acc)}
+.aba .n{display:inline-block;min-width:20px;padding:0 6px;margin-left:4px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font-size:13px}
+main{padding:16px max(4vw,14px) calc(env(safe-area-inset-bottom) + 90px);max-width:1240px;margin:0 auto}
+.painel[hidden]{display:none}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.filtros input{flex:1 1 200px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 14px;font-size:16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;padding:0 14px;min-height:42px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
+.grupo{margin:22px 0 8px}
+.grupo h2{font-size:17px;margin:0 0 10px;display:flex;gap:8px;align-items:baseline}
+.grupo h2 small{color:var(--mute);font-weight:400;font-size:14px}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.item{position:relative;border:0;padding:0;background:var(--card);border-radius:14px;overflow:hidden;aspect-ratio:9/14;text-align:left;box-shadow:0 1px 0 var(--line)}
+.item img{width:100%;height:100%;object-fit:cover;display:block;background:var(--line)}
+.item .rot{position:absolute;inset:auto 0 0 0;padding:22px 9px 8px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(10,5,12,.82));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .tipo{position:absolute;top:7px;left:7px;font-size:12px;background:rgba(10,5,12,.7);color:#fff;border-radius:7px;padding:2px 7px}
+.item.off{opacity:.35;pointer-events:none}
+.aviso{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:18px;color:var(--mute)}
+.escolha{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--sup);color:#04231f;border-radius:12px;padding:10px 12px;margin-bottom:12px;font-weight:600}
+.escolha button{flex:none;background:#04231f;color:#fff;border:0;border-radius:10px;min-height:40px;padding:0 14px}
+form.criar{display:grid;gap:16px;max-width:720px}
+label.campo{display:grid;gap:6px;font-weight:600}
+label.campo span.dica,.dica{font-weight:400;color:var(--mute);font-size:14px}
+.campo input,.campo select,.campo textarea{width:100%;min-height:46px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 13px;font-size:16px}
+.campo textarea{min-height:140px;resize:vertical}
+.linha{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px}
+.refs{display:flex;gap:10px;flex-wrap:wrap}
+.ref{position:relative;width:86px;aspect-ratio:9/14;border-radius:12px;overflow:hidden;background:var(--line)}
+.ref img{width:100%;height:100%;object-fit:cover}
+.ref button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:99px;border:0;background:rgba(10,5,12,.75);color:#fff;font-size:18px;line-height:1}
+.add{width:86px;aspect-ratio:9/14;border-radius:12px;border:1px dashed var(--mute);background:none;color:var(--mute);font-size:14px;padding:6px}
+.quadros{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.quadro{display:grid;gap:6px;font-weight:600;align-content:start}
+.btn{border:0;border-radius:14px;min-height:50px;padding:0 20px;font-weight:800;background:var(--acc);color:var(--acc-ink);font-size:17px}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line);font-weight:600;font-size:16px;min-height:46px}
+.btn:disabled{opacity:.5}
+.enviar{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;background:var(--bg);padding:10px 0 calc(env(safe-area-inset-bottom) + 10px);margin-bottom:-10px;box-shadow:0 -10px 14px -10px rgba(0,0,0,.25)}
+.enviar .btn{flex:1}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 13px;background:var(--card)}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.pedido{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;background:var(--card);border-radius:14px;padding:10px;margin-bottom:10px;border:1px solid var(--line)}
+.pedido .mini{width:64px;aspect-ratio:9/14;border-radius:10px;background:var(--line);overflow:hidden}
+.pedido .mini img{width:100%;height:100%;object-fit:cover}
+.pedido p{margin:2px 0;overflow-wrap:anywhere}
+.pedido .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.pedido .acoes button{min-height:40px;border-radius:10px;border:1px solid var(--line);background:none;padding:0 12px}
+.selo{display:inline-block;font-size:13px;font-weight:700;border-radius:8px;padding:2px 8px;margin-right:6px}
+.s-fila{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.s-gerando{background:color-mix(in srgb,var(--sup) 20%,transparent);color:var(--sup)}
+.s-pronto{background:color-mix(in srgb,var(--ok) 20%,transparent);color:var(--ok)}
+.s-falhou{background:color-mix(in srgb,var(--bad) 20%,transparent);color:var(--bad)}
+.pulso{animation:pulso 1.6s ease-in-out infinite}
+@keyframes pulso{50%{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.pulso{animation:none}}
+dialog{overflow:auto;border:0;padding:0;background:var(--bg);color:var(--ink);width:min(100vw,980px);max-width:100vw;max-height:100dvh;border-radius:18px}
+dialog::backdrop{background:rgba(8,4,10,.7)}
+.ver{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0}
+.ver .midia{background:#000;display:grid;place-items:center;min-height:300px;max-height:80dvh}
+.ver .midia video,.ver .midia img{max-width:100%;max-height:80dvh;display:block}
+.ver .info{padding:16px 18px;display:grid;gap:12px;align-content:start;overflow:auto;max-height:80dvh}
+.ver .info h3{margin:0;font-size:19px;overflow-wrap:anywhere;padding-right:44px}
+.ver .prompt{background:var(--card);border-radius:12px;padding:10px 12px;white-space:pre-wrap;font-size:15px;max-height:220px;overflow:auto}
+.ver dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:14px}
+.ver dt{color:var(--mute)}
+.ver .botoes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fechar{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:99px;border:0;background:rgba(10,5,12,.7);color:#fff;font-size:24px;z-index:2}
+.carregando{color:#fff;padding:40px;text-align:center}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:50;max-width:92vw;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+.config{max-width:560px;margin:8vh auto;display:grid;gap:16px}
+.config h2{font-size:30px;line-height:1.1;margin:0}
+.config ol{padding-left:20px;margin:0;color:var(--mute)}
+.config li{margin:4px 0}
+.config a{color:var(--sup)}
+@media(max-width:700px){
+ dialog{border-radius:0;height:100dvh;max-height:100dvh;width:100vw}
+ .ver{grid-template-columns:1fr}
+ .ver .midia{max-height:58dvh;min-height:220px}
+ .ver .midia video,.ver .midia img{max-height:58dvh}
+ .ver .info{max-height:none}
+ .grade{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}
+ .item{border-radius:10px}
+}
+</style>
+</head>
+<body>
+<div id="app"><p style="padding:24px">Abrindo o Estúdio…</p></div>
+<dialog id="dlg" aria-label="Detalhes"></dialog>
+<script>
+{
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('estudio.' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('estudio.' + k, JSON.stringify(v)); } catch {} }
+};
+const MIDIA = /\.(mp4|webm|mov|png|jpe?g|webp)$/i;
+const VIDEO = /\.(mp4|webm|mov)$/i;
+const FORMATOS_VIDEO = [['720x1280', 'Vertical 9:16 (TikTok)'], ['1280x720', 'Horizontal 16:9 (YouTube)']];
+const TAMANHOS_IMG = [['768x1344', 'Vertical 9:16'], ['1024x1792', 'Vertical grande'], ['768x1152', 'Retrato 2:3'],
+  ['1024x1024', 'Quadrado'], ['1152x768', 'Paisagem 3:2'], ['1344x768', 'Horizontal 16:9'], ['1792x1024', 'Horizontal grande']];
+const MODOS = [['t2v', 'Só texto'], ['i2v', 'Texto + imagens de referência'], ['keyframes', 'Primeiro e último quadro']];
+const PADRAO = { tipo: 'video', pasta: '', titulo: '', prompt: '', negativo: '', modo: 't2v', duracao: 8,
+  formato: '720x1280', tamanho: '768x1344', referencias: [], primeiro_quadro: '', ultimo_quadro: '' };
+
+const S = {
+  repo: store.get('repo', 'brunobuenors/frutalandia'), token: store.get('token', ''),
+  canal: store.get('canal', 'frutalandia'), aba: store.get('aba', 'galeria'),
+  filtro: 'tudo', busca: '', tree: [], bySha: {}, paths: new Set(), canais: [], historico: {},
+  pedidos: [], pedCache: {}, form: null, novas: [], escolhendo: null, runs: [], carregado: false
+};
+
+// ---------- GitHub ----------
+async function gh(path, opts = {}) {
+  const r = await fetch('https://api.github.com/repos/' + S.repo + path, {
+    ...opts, headers: { Authorization: 'Bearer ' + S.token, Accept: opts.accept || 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}) }
+  });
+  if (!r.ok) {
+    let m = ''; try { m = (await r.json()).message; } catch {}
+    const e = new Error(r.status === 401 ? 'Chave do GitHub inválida ou vencida.' : r.status === 404 ? 'Não encontrei o repositório ou a chave não tem acesso a ele.' : (m || 'Erro ' + r.status));
+    e.status = r.status; throw e;
+  }
+  return opts.raw ? r.blob() : r.status === 204 ? null : r.json();
+}
+const encPath = p => p.split('/').map(encodeURIComponent).join('/');
+async function blobPorSha(sha, tipo) {
+  const url = 'https://estudio.local/blob/' + sha;
+  let cache = null;
+  try { cache = await caches.open('estudio-v1'); const hit = await cache.match(url); if (hit) return hit.blob(); } catch {}
+  const b = await gh('/git/blobs/' + sha, { accept: 'application/vnd.github.raw+json', raw: true });
+  const blob = tipo ? new Blob([b], { type: tipo }) : b;
+  try { if (cache && blob.size < 8e6) await cache.put(url, new Response(blob)); } catch {}
+  return blob;
+}
+const tipoDe = p => VIDEO.test(p) ? 'video/mp4' : /\.png$/i.test(p) ? 'image/png' : /\.webp$/i.test(p) ? 'image/webp' : /\.json$/i.test(p) ? 'application/json' : 'image/jpeg';
+async function textoDe(path) { const n = S.bySha[path]; if (!n) return null; return (await blobPorSha(n.sha)).text(); }
+const b64 = async blob => { const buf = new Uint8Array(await blob.arrayBuffer()); let s = ''; for (let i = 0; i < buf.length; i += 0x8000) s += String.fromCharCode.apply(null, buf.subarray(i, i + 0x8000)); return btoa(s); };
+async function putArquivo(path, blob, msg, sha) {
+  return gh('/contents/' + encPath(path), { method: 'PUT', body: JSON.stringify({ message: msg, content: await b64(blob), branch: 'main', ...(sha ? { sha } : {}) }) });
+}
+
+async function carregarArvore() {
+  const ref = await gh('/git/ref/heads/main');
+  const t = await gh('/git/trees/' + ref.object.sha + '?recursive=1');
+  S.tree = t.tree.filter(n => n.type === 'blob');
+  S.bySha = Object.fromEntries(S.tree.map(n => [n.path, n]));
+  S.paths = new Set(S.tree.map(n => n.path));
+}
+async function carregarTudo() {
+  await carregarArvore();
+  const [c, h] = await Promise.all([textoDe('estudio/canais.json'), textoDe('estudio/historico.json')]);
+  S.canais = c ? JSON.parse(c).canais : [{ id: 'frutalandia', nome: 'Frutalândia', raiz: 'saidas', fontes: ['saidas'] }];
+  S.historico = h ? JSON.parse(h) : {};
+  if (!S.canais.some(x => x.id === S.canal)) S.canal = S.canais[0].id;
+  await carregarPedidos();
+  S.form = escolherForm();
+  S.carregado = true;
+}
+async function carregarPedidos() {
+  const ps = S.tree.filter(n => /^estudio\/pedidos\/.+\.json$/.test(n.path)).sort((a, b) => b.path.localeCompare(a.path)).slice(0, 40);
+  S.pedidos = (await Promise.all(ps.map(async n => {
+    if (!S.pedCache[n.sha]) { try { S.pedCache[n.sha] = JSON.parse(await (await blobPorSha(n.sha)).text()); } catch { return null; } }
+    return { ...S.pedCache[n.sha], _path: n.path, _sha: n.sha };
+  }))).filter(Boolean).sort((a, b) => (b.criado || '').localeCompare(a.criado || ''));
+}
+
+// ---------- configurações lembradas ----------
+function escolherForm() {
+  const local = store.get('ultimas', null);
+  const ultimo = S.pedidos[0];
+  // Vale a mais recente: a deste aparelho ou o último pedido feito em qualquer aparelho.
+  if (ultimo && (!local || (ultimo.criado || '') > (local._quando || ''))) {
+    const [l, a] = [ultimo.largura, ultimo.altura];
+    return { ...PADRAO, ...pick(ultimo), formato: l && a ? l + 'x' + a : PADRAO.formato, _quando: ultimo.criado };
+  }
+  return { ...PADRAO, ...(local || {}) };
+}
+const pick = o => Object.fromEntries(Object.keys(PADRAO).filter(k => o[k] != null).map(k => [k, o[k]]));
+function lembrar() { store.set('ultimas', { ...S.form, _quando: agoraIso() }); }
+const agoraIso = () => { const d = new Date(), z = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; };
+
+// ---------- galeria ----------
+const canal = () => S.canais.find(c => c.id === S.canal);
+function itensDoCanal() {
+  const c = canal(); const fontes = [...(c.fontes || [c.raiz]), 'estudio/uploads/' + c.id];
+  return S.tree.filter(n => MIDIA.test(n.path) && fontes.some(f => n.path.startsWith(f + '/')) && !n.path.startsWith('estudio/miniaturas/'));
+}
+function rotuloGrupo(dir) {
+  const c = canal();
+  if (dir === c.raiz) return 'Geral';
+  if (dir.startsWith(c.raiz + '/')) return dir.slice(c.raiz.length + 1);
+  if (dir.startsWith('estudio/uploads/')) return 'Fotos enviadas';
+  const nomes = { referencias: 'Referências', rascunhos: 'Rascunhos', saidas: 'Saídas' }; const p = dir.split('/'); p[0] = nomes[p[0]] || p[0][0].toUpperCase() + p[0].slice(1); return p.join(' › ');
+}
+function ordenar(a, b) {
+  const na = a.path.split('/').pop(), nb = b.path.split('/').pop();
+  if (/^\d{8}/.test(na) && /^\d{8}/.test(nb)) return nb.localeCompare(na);
+  return na.localeCompare(nb, 'pt', { numeric: true });
+}
+function grupos() {
+  const c = canal(); const busca = S.busca.trim().toLowerCase(); const g = {};
+  for (const n of itensDoCanal()) {
+    const ehVideo = VIDEO.test(n.path);
+    if (S.filtro === 'video' && !ehVideo) continue;
+    if (S.filtro === 'imagem' && ehVideo) continue;
+    if (busca && !(n.path.toLowerCase().includes(busca) || (S.historico[n.path]?.prompt || '').toLowerCase().includes(busca))) continue;
+    const dir = n.path.split('/').slice(0, -1).join('/');
+    (g[dir] ||= []).push(n);
+  }
+  const peso = d => d.startsWith(c.raiz) ? 0 : d.startsWith('estudio/') ? 2 : 1;
+  return Object.entries(g).sort(([a], [b]) => peso(a) - peso(b) || a.localeCompare(b, 'pt', { numeric: true })).map(([d, it]) => [d, it.sort(ordenar)]);
+}
+const nomeBonito = p => p.split('/').pop().replace(/\.[^.]+$/, '').replace(/^(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})-/, '$3/$2 $4:$5 · ').replace(/-/g, ' ');
+function cardHtml(n) {
+  const v = VIDEO.test(n.path); const off = S.escolhendo && v;
+  return `<button class="item${off ? ' off' : ''}" data-p="${esc(n.path)}" aria-label="${esc(nomeBonito(n.path))}">
+    <img alt="" data-mini="${esc(n.path)}"><span class="tipo">${v ? '▶ vídeo' : 'imagem'}</span><span class="rot">${esc(nomeBonito(n.path))}</span></button>`;
+}
+function galeriaHtml() {
+  const gs = grupos(); const qtd = gs.reduce((s, [, it]) => s + it.length, 0);
+  const alvo = { ref: 'referência', primeiro: 'primeiro quadro', ultimo: 'último quadro' }[S.escolhendo];
+  return `${S.escolhendo ? `<div class="escolha"><span>Toque numa imagem para usar como ${alvo}</span><button data-a="cancelar-escolha">Cancelar</button></div>` : ''}
+  <div class="filtros"><input type="search" id="busca" placeholder="Buscar por nome ou prompt" value="${esc(S.busca)}" aria-label="Buscar">
+   <div class="seg" role="group" aria-label="Tipo">${[['tudo', 'Tudo'], ['video', 'Vídeos'], ['imagem', 'Imagens']].map(([k, t]) =>
+    `<button data-f="${k}" aria-pressed="${S.filtro === k}">${t}</button>`).join('')}</div></div>
+  ${qtd ? gs.map(([d, it]) => `<section class="grupo"><h2>${esc(rotuloGrupo(d))} <small>${it.length}</small></h2><div class="grade">${it.map(cardHtml).join('')}</div></section>`).join('')
+    : `<div class="aviso">${S.busca || S.filtro !== 'tudo' ? 'Nada encontrado com esse filtro.' : `Nada gerado em <b>${esc(canal().nome)}</b> ainda. Vá em <b>Criar</b> para fazer o primeiro.`}</div>`}`;
+}
+const urls = {};
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); carregarMini(e.target); } }), { rootMargin: '400px' }) : null;
+async function carregarMini(img) {
+  const p = img.dataset.mini; const mini = 'estudio/miniaturas/' + p.replace(/\.[^.]+$/, '.jpg');
+  const alvo = S.bySha[mini] ? mini : (!VIDEO.test(p) ? p : null);
+  if (!alvo) return;
+  try { const key = S.bySha[alvo].sha; urls[key] ||= URL.createObjectURL(await blobPorSha(key, tipoDe(alvo))); img.src = urls[key]; } catch {}
+}
+function observarMinis(raiz = document) { raiz.querySelectorAll('img[data-mini]').forEach(i => io ? io.observe(i) : carregarMini(i)); }
+
+// ---------- visualizar ----------
+async function infoDe(p) {
+  const side = p.replace(/\.[^.]+$/, '.json'); let s = {};
+  if (S.bySha[side]) { try { s = JSON.parse(await textoDe(side)); } catch {} }
+  return { ...(S.historico[p] || {}), ...s };
+}
+async function abrir(p) {
+  const dlg = $('#dlg'); const v = VIDEO.test(p); const n = S.bySha[p];
+  dlg.innerHTML = `<button class="fechar" data-a="fechar" aria-label="Fechar">×</button><div class="ver"><div class="midia"><div class="carregando">Carregando ${v ? 'vídeo' : 'imagem'} (${(n.size / 1048576).toFixed(1)} MB)…</div></div><div class="info"><h3>${esc(nomeBonito(p))}</h3><p class="dica">${esc(p)}</p><div id="det">…</div></div></div>`;
+  dlg.showModal();
+  infoDe(p).then(i => { S.aberto = { p, i }; const d = $('#det', dlg); if (d) d.innerHTML = detalhesHtml(p, i); });
+  try {
+    const blob = await blobPorSha(n.sha, tipoDe(p)); const u = URL.createObjectURL(blob);
+    S.abertoBlob = blob;
+    const m = $('.midia', dlg); if (!m) return;
+    m.innerHTML = v ? `<video src="${u}" controls playsinline autoplay loop></video>` : `<img src="${u}" alt="">`;
+  } catch (e) { const m = $('.midia', dlg); if (m) m.innerHTML = `<div class="carregando">Não consegui carregar: ${esc(e.message)}</div>`; }
+}
+function detalhesHtml(p, i) {
+  const v = VIDEO.test(p);
+  const linhas = [['Modo', (MODOS.find(m => m[0] === i.modo) || [])[1]], ['Duração', i.duracao && i.duracao + ' s'], ['Formato', i.largura && i.largura + '×' + i.altura],
+    ['Tamanho', i.tamanho], ['Gerado em', i.gerado], ['Referências', (i.referencias || []).map(r => r.split('/').pop()).join(', ')],
+    ['1º quadro', i.primeiro_quadro && i.primeiro_quadro.split('/').pop()], ['Último quadro', i.ultimo_quadro && i.ultimo_quadro.split('/').pop()]].filter(l => l[1]);
+  const share = navigator.canShare ? `<button class="btn sec" data-a="compartilhar">Compartilhar</button>` : '';
+  return `${i.prompt ? `<div class="prompt">${esc(i.prompt)}</div>` : `<p class="dica">Sem prompt registrado para este arquivo.</p>`}
+   ${i.negativo ? `<p class="dica">Evitar: ${esc(i.negativo)}</p>` : ''}
+   ${linhas.length ? `<dl>${linhas.map(([a, b]) => `<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl>` : ''}
+   <div class="botoes"><button class="btn sec" data-a="baixar">Baixar</button>${share}
+   ${i.prompt ? `<button class="btn sec" data-a="reusar">Usar de novo</button>` : ''}
+   ${!v ? `<button class="btn sec" data-a="usar-ref">Usar como referência</button><button class="btn sec" data-a="usar-primeiro">Usar como 1º quadro</button><button class="btn sec" data-a="usar-ultimo">Usar como último quadro</button>` : ''}
+   ${i.prompt ? `<button class="btn sec" data-a="copiar">Copiar prompt</button>` : ''}</div>`;
+}
+
+// ---------- criar ----------
+function pastasDoCanal() {
+  const c = canal(); const s = new Set();
+  S.tree.forEach(n => { if (n.path.startsWith(c.raiz + '/') && MIDIA.test(n.path)) { const r = n.path.slice(c.raiz.length + 1).split('/'); if (r.length > 1) s.add(r[0]); } });
+  return [...s].sort();
+}
+const urlDoRepo = (p, cb) => { const n = S.bySha['estudio/miniaturas/' + p.replace(/\.[^.]+$/, '.jpg')] || S.bySha[p]; if (!n) return; blobPorSha(n.sha, 'image/jpeg').then(b => cb(urls[n.sha] ||= URL.createObjectURL(b))).catch(() => {}); };
+function refHtml(r, i, tipo) {
+  return `<div class="ref"><img alt="" ${r.url ? `src="${r.url}"` : `data-ref="${esc(r.path)}"`}><button type="button" data-a="tirar" data-t="${tipo}" data-i="${i}" aria-label="Remover">×</button></div>`;
+}
+function criarHtml() {
+  const f = S.form; const v = f.tipo === 'video';
+  const refs = [...f.referencias.map(p => ({ path: p })), ...S.novas.filter(x => x.alvo === 'ref')];
+  const quadro = (k, t) => { const nova = S.novas.find(x => x.alvo === k); const r = nova || (f[k + '_quadro'] ? { path: f[k + '_quadro'] } : null);
+    return `<div class="quadro">${t}${r ? refHtml(r, 0, k) : `<div class="refs"><button type="button" class="add" data-a="galeria-${k}">Da galeria</button><label class="add" style="display:grid;place-items:center">Enviar foto<input type="file" accept="image/*" data-up="${k}" hidden></label></div>`}</div>`; };
+  const usaRefs = !v || f.modo === 'i2v';
+  return `<form class="criar" id="form" autocomplete="off">
+   <div class="seg" role="group" aria-label="O que gerar" style="width:max-content">${[['video', 'Vídeo'], ['imagem', 'Imagem']].map(([k, t]) => `<button type="button" data-tipo="${k}" aria-pressed="${f.tipo === k}">${t}</button>`).join('')}</div>
+   <div class="linha">
+    <label class="campo">Pasta <span class="dica">Episódio ou assunto (ex.: ep02, abertura)</span><input name="pasta" list="pastas" value="${esc(f.pasta)}" placeholder="geral"><datalist id="pastas">${pastasDoCanal().map(p => `<option value="${esc(p)}">`).join('')}</datalist></label>
+    <label class="campo">Nome do arquivo <span class="dica">Opcional</span><input name="titulo" value="${esc(f.titulo)}" placeholder="ex.: praça de manhã"></label>
+   </div>
+   <label class="campo">Prompt <span class="dica">Descreva a cena. Em inglês a Agnes costuma obedecer melhor.</span><textarea name="prompt" required maxlength="5000">${esc(f.prompt)}</textarea></label>
+   ${v ? `<div class="linha">
+     <label class="campo">Modo<select name="modo">${MODOS.map(([k, t]) => `<option value="${k}" ${f.modo === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+     <label class="campo">Duração: <output id="dur">${f.duracao} s</output><input type="range" name="duracao" min="4" max="12" step="1" value="${f.duracao}"></label>
+     <label class="campo">Formato<select name="formato">${FORMATOS_VIDEO.map(([k, t]) => `<option value="${k}" ${f.formato === k ? 'selected' : ''}>${t}</option>`).join('')}</select></label>
+    </div>` : `<label class="campo">Tamanho<select name="tamanho">${TAMANHOS_IMG.map(([k, t]) => `<option value="${k}" ${f.tamanho === k ? 'selected' : ''}>${t} (${k.replace('x', '×')})</option>`).join('')}</select></label>`}
+   ${usaRefs ? `<div class="campo" style="font-weight:600">Imagens de referência <span class="dica">Até 5 — personagens, cenário, estilo.</span>
+     <div class="refs">${refs.map((r, i) => refHtml(r, i, 'ref')).join('')}${refs.length < 5 ? `<button type="button" class="add" data-a="galeria-ref">+ Da galeria</button><label class="add" style="display:grid;place-items:center;cursor:pointer">+ Enviar foto<input type="file" accept="image/*" multiple data-up="ref" hidden></label>` : ''}</div></div>` : ''}
+   ${v && f.modo === 'keyframes' ? `<div class="quadros">${quadro('primeiro', 'Primeiro quadro')}${quadro('ultimo', 'Último quadro <span class="dica">(opcional)</span>')}</div>` : ''}
+   <details ${f.negativo ? 'open' : ''}><summary>O que evitar (opcional)</summary><label class="campo" style="margin-top:8px"><textarea name="negativo" style="min-height:80px" placeholder="ex.: personagens se atravessando, texto na tela, marca d'água">${esc(f.negativo)}</textarea></label></details>
+   <p class="dica" style="margin:0">Vai para <b>${esc(canal().nome)}</b> › ${esc(f.pasta || 'geral')}. As configurações ficam guardadas para a próxima vez, neste aparelho e nos outros.</p>
+   <div class="enviar"><button class="btn" id="gerar" type="submit">Gerar ${v ? 'vídeo' : 'imagem'}</button><button class="btn sec" type="button" data-a="limpar">Limpar prompt</button></div>
+  </form>`;
+}
+function lerForm() {
+  const fm = $('#form'); if (!fm) return;
+  const d = new FormData(fm);
+  for (const k of ['pasta', 'titulo', 'prompt', 'negativo', 'modo', 'formato', 'tamanho']) if (d.has(k)) S.form[k] = d.get(k);
+  if (d.has('duracao')) S.form.duracao = +d.get('duracao');
+  lembrar();
+}
+function reduzir(file) {
+  return new Promise((ok, erro) => {
+    const img = new Image(); const u = URL.createObjectURL(file);
+    img.onload = () => { const m = 1536, k = Math.min(1, m / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => ok({ blob: b, url: URL.createObjectURL(b) }), 'image/jpeg', .9); };
+    img.onerror = () => erro(new Error('Não consegui abrir essa imagem.')); img.src = u;
+  });
+}
+async function enviarPedido() {
+  lerForm(); const f = S.form; const c = canal();
+  if (!f.prompt.trim()) return toast('Escreva o prompt.');
+  if (f.tipo === 'video' && f.modo === 'keyframes' && !f.primeiro_quadro && !S.novas.some(x => x.alvo === 'primeiro')) return toast('Escolha o primeiro quadro.');
+  if (f.tipo === 'video' && f.modo === 'i2v' && !f.referencias.length && !S.novas.some(x => x.alvo === 'ref')) return toast('Adicione pelo menos uma imagem de referência.');
+  const btn = $('#gerar'); btn.disabled = true;
+  const id = agoraIso().replace(/\D/g, '').slice(0, 14) + '-' + Math.random().toString(36).slice(2, 6);
+  try {
+    const subidas = { ref: [], primeiro: '', ultimo: '' };
+    for (const [i, nv] of S.novas.entries()) {
+      btn.textContent = `Enviando foto ${i + 1} de ${S.novas.length}…`;
+      const p = `estudio/uploads/${c.id}/${id}-${i + 1}.jpg`;
+      await putArquivo(p, nv.blob, `estúdio: foto enviada para ${c.nome}`);
+      if (nv.alvo === 'ref') subidas.ref.push(p); else subidas[nv.alvo] = p;
+    }
+    const v = f.tipo === 'video'; const [l, a] = f.formato.split('x').map(Number);
+    const ped = { id, criado: agoraIso(), status: 'fila', tipo: f.tipo, canal: c.id, pasta: f.pasta.trim() || 'geral', titulo: f.titulo.trim(),
+      prompt: f.prompt.trim(), negativo: f.negativo.trim(),
+      ...(v ? { modo: f.modo, duracao: f.duracao, largura: l, altura: a } : { tamanho: f.tamanho }) };
+    if (!v || f.modo === 'i2v') ped.referencias = [...f.referencias, ...subidas.ref].slice(0, 5);
+    if (v && f.modo === 'keyframes') { ped.primeiro_quadro = subidas.primeiro || f.primeiro_quadro; if (subidas.ultimo || f.ultimo_quadro) ped.ultimo_quadro = subidas.ultimo || f.ultimo_quadro; }
+    btn.textContent = 'Enviando pedido…';
+    await putArquivo(`estudio/pedidos/${id}.json`, new Blob([JSON.stringify(ped, null, 2)]), `estúdio: novo pedido (${ped.tipo}) em ${c.nome}`);
+    await disparar(id);
+    // fotos enviadas passam a ser caminhos do repositório, para "lembrar" funcionar
+    f.referencias = ped.referencias || f.referencias; if (ped.primeiro_quadro) f.primeiro_quadro = ped.primeiro_quadro; if (ped.ultimo_quadro) f.ultimo_quadro = ped.ultimo_quadro;
+    S.novas = []; lembrar();
+    await carregarArvore(); await carregarPedidos();
+    S.aba = 'fila'; render(); toast('Pedido na fila! A Agnes leva de alguns minutos a meia hora.');
+  } catch (e) { toast('Não deu certo: ' + e.message); btn.disabled = false; btn.textContent = 'Tentar de novo'; }
+}
+async function disparar(id = '') {
+  await gh('/actions/workflows/estudio.yml/dispatches', { method: 'POST', body: JSON.stringify({ ref: 'main', inputs: { pedido: id } }) });
+}
+
+// ---------- fila ----------
+async function carregarRuns() { try { S.runs = (await gh('/actions/workflows/estudio.yml/runs?per_page=5')).workflow_runs || []; } catch { S.runs = []; } }
+const rodando = () => S.runs.some(r => r.status !== 'completed');
+function filaHtml() {
+  const ps = S.pedidos.filter(p => p.canal === S.canal || S.filaTodos);
+  const nomeCanal = id => (S.canais.find(c => c.id === id) || {}).nome || id;
+  const sel = { fila: 'Na fila', gerando: 'Gerando', pronto: 'Pronto', falhou: 'Falhou' };
+  const ativos = S.pedidos.filter(p => p.status === 'fila' || p.status === 'gerando').length;
+  return `<div class="filtros"><div class="seg"><button data-ft="0" aria-pressed="${!S.filaTodos}">Só ${esc(canal().nome)}</button><button data-ft="1" aria-pressed="${!!S.filaTodos}">Todos os canais</button></div>
+    <button class="btn sec" data-a="atualizar">Atualizar</button></div>
+   <p class="dica">${ativos ? `${ativos} pedido(s) em andamento. ${rodando() ? 'A automação está rodando.' : 'A automação ainda não começou — ela liga em até um minuto.'} Esta tela se atualiza sozinha.` : 'Nenhum pedido em andamento.'}
+   <a href="https://github.com/${esc(S.repo)}/actions/workflows/estudio.yml" target="_blank" rel="noopener" style="color:var(--sup)">Ver execuções no GitHub</a></p>
+   ${ps.length ? ps.map(p => `<div class="pedido"><div class="mini">${p.saida ? `<img alt="" data-mini="${esc(p.saida)}">` : ''}</div><div>
+     <p><span class="selo s-${esc(p.status)} ${p.status === 'gerando' ? 'pulso' : ''}">${esc(sel[p.status] || p.status)}</span><b>${p.tipo === 'imagem' ? 'Imagem' : 'Vídeo'}</b> · ${esc(nomeCanal(p.canal))} › ${esc(p.pasta)}</p>
+     <p class="dica">${esc(p.criado)}${p.fim ? ' → ' + esc(p.fim) : ''}</p>
+     <p>${esc((p.titulo ? p.titulo + ' — ' : '') + (p.prompt || '').slice(0, 160))}${(p.prompt || '').length > 160 ? '…' : ''}</p>
+     ${p.mensagem ? `<p class="dica" style="color:var(--bad)">${esc(p.mensagem)}</p>` : ''}
+     <div class="acoes">${p.saida && S.paths.has(p.saida) ? `<button data-a="abrir" data-p="${esc(p.saida)}">Abrir</button>` : ''}
+      ${p.status === 'falhou' || (p.status === 'gerando' && !rodando()) || (p.status === 'fila' && !rodando()) ? `<button data-a="refazer" data-path="${esc(p._path)}">${p.status === 'fila' ? 'Ligar a fila' : 'Tentar de novo'}</button>` : ''}
+      <button data-a="reusar-ped" data-path="${esc(p._path)}">Usar de novo</button></div></div></div>`).join('')
+    : `<div class="aviso">Nenhum pedido ${S.filaTodos ? '' : 'neste canal '}ainda.</div>`}`;
+}
+async function refazer(path) {
+  const p = S.pedidos.find(x => x._path === path); if (!p) return;
+  const novo = { ...p, status: 'fila' }; delete novo.mensagem; delete novo.fim; delete novo._path; delete novo._sha;
+  try { if (p.status !== 'fila') await putArquivo(path, new Blob([JSON.stringify(novo, null, 2)]), 'estúdio: pedido de novo na fila', p._sha);
+    await disparar(p.id); toast('Pedido de volta na fila.'); await atualizar(); } catch (e) { toast('Não deu: ' + e.message); }
+}
+let timer = null;
+async function atualizar(silencioso) {
+  try { await carregarArvore(); await Promise.all([carregarPedidos(), carregarRuns()]); }
+  catch (e) { if (!silencioso) toast(e.message); return; }
+  if (S.aba !== 'criar') render();
+  else $('#n-fila') && ($('#n-fila').outerHTML = contadorHtml());
+}
+function agendar() {
+  clearInterval(timer);
+  timer = setInterval(() => {
+    if (document.hidden) return;
+    if (S.pedidos.some(p => p.status === 'fila' || p.status === 'gerando')) atualizar(true);
+  }, 30000);
+}
+const contadorHtml = () => { const n = S.pedidos.filter(p => p.status === 'fila' || p.status === 'gerando').length; return `<span id="n-fila">${n ? `<span class="n">${n}</span>` : ''}</span>`; };
+
+// ---------- tela ----------
+const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="11" width="26" height="17" rx="3" fill="#ff6b57"/><path d="M3 11l2-6 24-1 0 6z" fill="#4fd1c5"/><path d="M9 4.8l-2.6 5.6M15 4.6l-2.6 5.7M21 4.4l-2.6 5.7" stroke="#1b1322" stroke-width="2.2"/><path d="M13 16v8l7-4z" fill="#1b1322"/></svg>`;
+function configHtml(erro) {
+  return `<div class="config band"><div class="marca"><h1>${LOGO} Estúdio Agnes</h1></div>
+   <h2>Ligar ao seu GitHub</h2>
+   <p class="dica" style="margin:0">Feito uma vez por aparelho. A chave fica guardada só neste aparelho.</p>
+   <ol><li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+    <li>Dê um nome (ex.: Estúdio), validade de 1 ano e, em <b>Repository access</b>, escolha <b>Only select repositories</b> › <b>frutalandia</b>.</li>
+    <li>Em <b>Permissions</b>, marque <b>Contents: Read and write</b> e <b>Actions: Read and write</b>.</li>
+    <li>Clique <b>Generate token</b>, copie e cole abaixo.</li></ol>
+   <form id="cfg" class="criar" style="max-width:none">
+    <label class="campo">Repositório<input name="repo" value="${esc(S.repo)}" autocapitalize="off" spellcheck="false"></label>
+    <label class="campo">Chave do GitHub<input name="token" type="password" value="${esc(S.token)}" autocapitalize="off" spellcheck="false" placeholder="github_pat_..."></label>
+    ${erro ? `<p style="color:var(--bad);margin:0">${esc(erro)}</p>` : ''}
+    <button class="btn" type="submit">Entrar no Estúdio</button></form></div>`;
+}
+function render() {
+  const app = $('#app');
+  if (!S.token || !S.carregado) return;
+  const c = canal();
+  const foco = document.activeElement?.id; const pos = foco === 'busca' ? document.activeElement.selectionStart : null;
+  app.innerHTML = `<header class="top"><div class="marca"><h1>${LOGO} Estúdio</h1><button class="icone-btn" data-a="sair" aria-label="Configurações">Ajustes</button></div>
+   <nav class="canais" aria-label="Canais">${S.canais.map(x => `<button class="chip" data-c="${esc(x.id)}" aria-pressed="${x.id === c.id}">${esc(x.nome)}</button>`).join('')}</nav>
+   <div class="abas" role="tablist">${[['galeria', 'Galeria'], ['criar', 'Criar'], ['fila', 'Fila']].map(([k, t]) =>
+    `<button class="aba" role="tab" data-aba="${k}" aria-selected="${S.aba === k}">${t}${k === 'fila' ? contadorHtml() : ''}</button>`).join('')}</div></header>
+   <main><section class="painel">${S.aba === 'galeria' ? galeriaHtml() : S.aba === 'criar' ? criarHtml() : filaHtml()}</section></main>`;
+  observarMinis(app);
+  app.querySelectorAll('img[data-ref]').forEach(i => urlDoRepo(i.dataset.ref, u => i.src = u));
+  if (foco === 'busca') { const b = $('#busca'); b.focus(); if (pos != null) b.setSelectionRange(pos, pos); }
+  store.set('canal', S.canal); store.set('aba', S.aba);
+  document.querySelector(`.chip[aria-pressed=true]`)?.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+}
+let tt = null;
+function toast(m) { document.querySelector('.toast')?.remove(); const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; document.body.append(t); clearTimeout(tt); tt = setTimeout(() => t.remove(), 4500); }
+function baixar(blob, nome) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000); }
+function reusar(i) {
+  S.form = { ...S.form, ...pick(i), formato: i.largura ? i.largura + 'x' + i.altura : S.form.formato, referencias: i.referencias || [], primeiro_quadro: i.primeiro_quadro || '', ultimo_quadro: i.ultimo_quadro || '' };
+  if (i.canal && S.canais.some(c => c.id === i.canal)) S.canal = i.canal;
+  S.novas = []; lembrar(); S.aba = 'criar'; $('#dlg').open && $('#dlg').close(); render(); scrollTo(0, 0); toast('Prompt e configurações carregados. Ajuste e gere.');
+}
+function usarImagem(p, alvo) {
+  if (alvo === 'ref') { if (!S.form.referencias.includes(p)) S.form.referencias = [...S.form.referencias, p].slice(0, 5); if (S.form.tipo === 'video') S.form.modo = 'i2v'; }
+  else { S.form[alvo + '_quadro'] = p; S.novas = S.novas.filter(x => x.alvo !== alvo); S.form.tipo = 'video'; S.form.modo = 'keyframes'; }
+  S.escolhendo = null; S.filtro = 'tudo'; lembrar(); S.aba = 'criar'; $('#dlg').open && $('#dlg').close(); render();
+}
+
+// ---------- eventos ----------
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button,[data-p]'); if (!t) return;
+  const d = t.dataset;
+  if (d.c) { lerForm(); S.canal = d.c; S.escolhendo = S.escolhendo; render(); return; }
+  if (d.aba) { lerForm(); S.aba = d.aba; if (d.aba !== 'galeria') S.escolhendo = null; render(); if (d.aba === 'fila') atualizar(true); return; }
+  if (d.f) { S.filtro = d.f; render(); return; }
+  if (d.ft) { S.filaTodos = d.ft === '1'; render(); return; }
+  if (d.tipo) { lerForm(); S.form.tipo = d.tipo; render(); return; }
+  if (t.classList.contains('item')) { if (S.escolhendo) usarImagem(d.p, S.escolhendo); else abrir(d.p); return; }
+  switch (d.a) {
+    case 'fechar': $('#dlg').close(); break;
+    case 'sair': S.carregado = false; $('#app').innerHTML = configHtml(); break;
+    case 'cancelar-escolha': S.escolhendo = null; S.filtro = 'tudo'; S.aba = 'criar'; render(); break;
+    case 'galeria-ref': case 'galeria-primeiro': case 'galeria-ultimo': lerForm(); S.escolhendo = d.a.split('-')[1]; S.aba = 'galeria'; S.filtro = 'imagem'; render(); scrollTo(0, 0); break;
+    case 'tirar': lerForm();
+      if (d.t === 'ref') { const n = S.form.referencias.length, i = +d.i; if (i < n) S.form.referencias.splice(i, 1); else { const novas = S.novas.filter(x => x.alvo === 'ref'); S.novas.splice(S.novas.indexOf(novas[i - n]), 1); } }
+      else { S.form[d.t + '_quadro'] = ''; S.novas = S.novas.filter(x => x.alvo !== d.t); }
+      lembrar(); render(); break;
+    case 'limpar': lerForm(); S.form.prompt = ''; S.form.titulo = ''; lembrar(); render(); break;
+    case 'baixar': if (S.abertoBlob) baixar(S.abertoBlob, S.aberto.p.split('/').pop()); else toast('Espere carregar.'); break;
+    case 'compartilhar': try { const f = new File([S.abertoBlob], S.aberto.p.split('/').pop(), { type: S.abertoBlob.type }); if (navigator.canShare({ files: [f] })) await navigator.share({ files: [f] }); else toast('Este aparelho não compartilha arquivos; use Baixar.'); } catch (er) { if (er.name !== 'AbortError') toast('Use Baixar.'); } break;
+    case 'copiar': try { await navigator.clipboard.writeText(S.aberto.i.prompt); toast('Prompt copiado.'); } catch { toast('Não consegui copiar.'); } break;
+    case 'reusar': reusar({ ...S.aberto.i, canal: S.aberto.i.canal || S.canal }); break;
+    case 'reusar-ped': reusar(S.pedidos.find(x => x._path === d.path)); break;
+    case 'usar-ref': usarImagem(S.aberto.p, 'ref'); break;
+    case 'usar-primeiro': usarImagem(S.aberto.p, 'primeiro'); break;
+    case 'usar-ultimo': usarImagem(S.aberto.p, 'ultimo'); break;
+    case 'abrir': abrir(d.p); break;
+    case 'refazer': refazer(d.path); break;
+    case 'atualizar': toast('Atualizando…'); await atualizar(); break;
+  }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'busca') { S.busca = e.target.value; clearTimeout(S.bt); S.bt = setTimeout(render, 250); return; }
+  if (e.target.name === 'duracao') $('#dur').textContent = e.target.value + ' s';
+  if (e.target.closest('#form')) { clearTimeout(S.lt); S.lt = setTimeout(lerForm, 400); }
+});
+document.addEventListener('change', async e => {
+  if (e.target.name === 'modo') { lerForm(); render(); return; }
+  const up = e.target.dataset?.up; if (!up) return;
+  lerForm();
+  try {
+    for (const file of [...e.target.files].slice(0, up === 'ref' ? 5 : 1)) {
+      const r = await reduzir(file);
+      if (up !== 'ref') S.novas = S.novas.filter(x => x.alvo !== up);
+      if (up === 'ref' && S.form.referencias.length + S.novas.filter(x => x.alvo === 'ref').length >= 5) break;
+      S.novas.push({ ...r, alvo: up });
+    }
+  } catch (er) { toast(er.message); }
+  render();
+});
+document.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (e.target.id === 'form') return enviarPedido();
+  if (e.target.id === 'cfg') {
+    const d = new FormData(e.target); S.repo = d.get('repo').trim().replace(/^https:\/\/github\.com\//, '').replace(/\.git$/, ''); S.token = d.get('token').trim();
+    store.set('repo', S.repo); store.set('token', S.token); iniciar();
+  }
+});
+$('#dlg').addEventListener('close', () => { const v = $('#dlg video'); if (v) v.pause(); $('#dlg').innerHTML = ''; S.abertoBlob = null; });
+$('#dlg').addEventListener('click', e => { if (e.target === $('#dlg')) $('#dlg').close(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S.carregado && S.pedidos.some(p => p.status === 'fila' || p.status === 'gerando')) atualizar(true); });
+
+async function iniciar() {
+  if (!S.token) { $('#app').innerHTML = configHtml(); return; }
+  $('#app').innerHTML = `<div class="config"><div class="marca"><h1>${LOGO} Estúdio</h1></div><p class="dica pulso">Carregando seus canais e vídeos…</p></div>`;
+  try { await carregarTudo(); await carregarRuns(); render(); agendar(); }
+  catch (e) { S.carregado = false; $('#app').innerHTML = configHtml(e.message); }
+}
+iniciar();
+}
+</script>
+</body>
+</html>
