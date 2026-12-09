@@ -1,12 +1,13 @@
 {
   "id": "20261209001803-anime-01-abertura",
   "criado": "2026-12-09 00:18:03",
-  "status": "fila",
+  "status": "gerando",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "louvre-anime2",
   "titulo": "anime 01-abertura",
   "prompt": "2D anime screenshot, hand-drawn Japanese anime film style, cel shading, clean bold line art, flat anime colors, dramatic anime lighting, vertical composition, no text, no letters, no logos. The Louvre glass pyramid in Paris on a bright morning, crowds of tourists, a sparkling royal diamond tiara glowing in the foreground, mysterious mood.",
   "tamanho": "768x1344",
-  "referencias": []
+  "referencias": [],
+  "inicio": "2026-12-09 03:18"
 }
