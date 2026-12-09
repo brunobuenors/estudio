@@ -1,12 +1,13 @@
 {
   "id": "20261209001258-louvre-04-plataforma",
   "criado": "2026-12-09 00:12:58",
-  "status": "fila",
+  "status": "gerando",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "louvre-anime",
   "titulo": "louvre 04-plataforma",
   "prompt": "Dark anime illustration, detailed Japanese anime art style, cinematic lighting, vertical composition, high detail, no text, no letters. Low angle view: a ladder lift platform rising up the ornate stone wall of the Louvre to a tall first-floor window, behind it a glimpse of a gilded gallery with painted ceilings.",
   "tamanho": "768x1344",
-  "referencias": []
+  "referencias": [],
+  "inicio": "2026-12-09 03:14"
 }
