@@ -1,7 +1,7 @@
 {
   "id": "20261209000413-a-neutra",
   "criado": "2026-12-09 00:04:13",
-  "status": "gerando",
+  "status": "falhou",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "anime-teste",
@@ -10,5 +10,7 @@
   "negativo": "text, watermark",
   "tamanho": "768x1344",
   "referencias": [],
-  "inicio": "2026-12-09 03:05"
+  "inicio": "2026-12-09 03:05",
+  "mensagem": "Agnes recusou a imagem (HTTP 500): {\"detail\":\"400 Client Error: Bad Request for url: https://apihub.agnes-ai.com/v1/images/generations\"}",
+  "fim": "2026-12-09 03:05"
 }
