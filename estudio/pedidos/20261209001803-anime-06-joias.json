@@ -1,7 +1,7 @@
 {
   "id": "20261209001803-anime-06-joias",
   "criado": "2026-12-09 00:18:03",
-  "status": "gerando",
+  "status": "pronto",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "louvre-anime2",
@@ -9,5 +9,7 @@
   "prompt": "2D anime screenshot, hand-drawn Japanese anime film style, cel shading, clean bold line art, flat anime colors, dramatic anime lighting, vertical composition, no text, no letters, no logos. Inside an opulent gilded gallery with painted ceilings, gloved hands lifting an emerald and diamond royal necklace out of a smashed glass display case, glass shards, faces not shown.",
   "tamanho": "768x1344",
   "referencias": [],
-  "inicio": "2026-12-09 03:20"
+  "inicio": "2026-12-09 03:20",
+  "saida": "canais/arquivo-real/louvre-anime2/20261209-0320-anime-06-joias.png",
+  "fim": "2026-12-09 03:20"
 }
