@@ -1,7 +1,7 @@
 {
   "id": "20261208235518-anime-teste",
   "criado": "2026-12-08 23:55:18",
-  "status": "fila",
+  "status": "gerando",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "anime-teste",
@@ -9,5 +9,6 @@
   "prompt": "Dark anime illustration, detailed Japanese anime art style, dramatic cinematic lighting. Night in a 19th-century cemetery under a crescent moon. A frightened young woman with long black hair in a white nightgown lies inside an open wooden coffin at the bottom of a freshly dug grave, gripping a thick rope with both hands. The rope rises straight up out of the grave to a small brass bell on a wooden post at the edge of the grave. Soft moonlight, deep shadows, earthy browns and cold blues, vertical composition, high detail.",
   "negativo": "text, watermark, letters, extra fingers, deformed hands, blurry, 3d render, photo",
   "tamanho": "768x1344",
-  "referencias": []
+  "referencias": [],
+  "inicio": "2026-12-09 03:03"
 }
