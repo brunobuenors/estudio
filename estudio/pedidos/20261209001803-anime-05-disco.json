@@ -1,12 +1,13 @@
 {
   "id": "20261209001803-anime-05-disco",
   "criado": "2026-12-09 00:18:03",
-  "status": "fila",
+  "status": "gerando",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "louvre-anime2",
   "titulo": "anime 05-disco",
   "prompt": "2D anime screenshot, hand-drawn Japanese anime film style, cel shading, clean bold line art, flat anime colors, dramatic anime lighting, vertical composition, no text, no letters, no logos. Close-up of a gloved hand using an angle grinder disc cutter on a window, bright orange sparks flying, dramatic lighting, tense mood.",
   "tamanho": "768x1344",
-  "referencias": []
+  "referencias": [],
+  "inicio": "2026-12-09 03:20"
 }
