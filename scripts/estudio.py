@@ -98,7 +98,8 @@ def gerar_video(ped):
     modo = ped.get("modo", "t2v")
     data = {"prompt": ped["prompt"], "mode": modo, "duration": str(ped.get("duracao", 8)),
             "video_width": str(ped.get("largura", 720)), "video_height": str(ped.get("altura", 1280))}
-    if ped.get("negativo"):
+    # A Agnes recusa (HTTP 400) o prompt negativo em imagem sem referência.
+    if ped.get("negativo") and ped.get("referencias"):
         data["negative_prompt"] = ped["negativo"]
     files, abertos = [], []
     try:
