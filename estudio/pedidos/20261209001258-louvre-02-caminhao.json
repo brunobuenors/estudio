@@ -1,12 +1,13 @@
 {
   "id": "20261209001258-louvre-02-caminhao",
   "criado": "2026-12-09 00:12:58",
-  "status": "fila",
+  "status": "gerando",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "louvre-anime",
   "titulo": "louvre 02-caminhao",
   "prompt": "Dark anime illustration, detailed Japanese anime art style, cinematic lighting, vertical composition, high detail, no text, no letters. The classical Louvre palace facade along the Seine river in the morning, a furniture truck with a tall extendable ladder lift parked tight against the building on the side street.",
   "tamanho": "768x1344",
-  "referencias": []
+  "referencias": [],
+  "inicio": "2026-12-09 03:14"
 }
