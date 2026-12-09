@@ -1,7 +1,7 @@
 {
   "id": "20261208235518-anime-teste",
   "criado": "2026-12-08 23:55:18",
-  "status": "gerando",
+  "status": "falhou",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "anime-teste",
@@ -10,5 +10,7 @@
   "negativo": "text, watermark, letters, extra fingers, deformed hands, blurry, 3d render, photo",
   "tamanho": "768x1344",
   "referencias": [],
-  "inicio": "2026-12-09 03:03"
+  "inicio": "2026-12-09 03:03",
+  "mensagem": "Agnes recusou a imagem (HTTP 500): {\"detail\":\"400 Client Error: Bad Request for url: https://apihub.agnes-ai.com/v1/images/generations\"}",
+  "fim": "2026-12-09 03:03"
 }
