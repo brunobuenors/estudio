@@ -1,0 +1,75 @@
+name: Estúdio
+
+# Disparado pela página do Estúdio. Processa todos os pedidos com status "fila"
+# em estudio/pedidos/, um de cada vez (a fila gratuita da Agnes não aceita vários juntos).
+on:
+  workflow_dispatch:
+    inputs:
+      pedido:
+        description: "Pedido que disparou (informativo; a execução processa a fila toda)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+# Uma execução por vez. Se chegarem vários pedidos, a execução seguinte pega todos que sobraram.
+concurrency:
+  group: estudio
+  cancel-in-progress: false
+
+env:
+  AGNES_REPO: https://github.com/lcy362/agnes-video-generator.git
+  AGNES_COMMIT: 26eea33767c909a4bd7dd1c8cf1709da7a660b02
+
+jobs:
+  fila:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Conferir chave da Agnes
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+        run: |
+          if [ -z "$AGNES_API_KEY" ]; then
+            echo "::error::Cadastre a chave em Settings > Secrets and variables > Actions com o nome AGNES_API_KEY"; exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Instalar ffmpeg e o gerador Agnes
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          git clone -q "$AGNES_REPO" agnes && git -C agnes checkout -q "$AGNES_COMMIT"
+          pip install -q -r agnes/requirements.txt -r scripts/requirements.txt
+
+      - name: Ligar o gerador
+        env:
+          AGNES_API_KEY: ${{ secrets.AGNES_API_KEY }}
+          AGNES_WORKING_DIR: ${{ github.workspace }}/.agnes-work
+          AGNES_VIDEO_BUSY_RETRY_ATTEMPTS: "80"
+        run: |
+          cd agnes && nohup python server.py > ../server.log 2>&1 &
+
+      - name: Processar a fila
+        env:
+          TIMEOUT_TAKE_MIN: "240"
+          LIMITE_MIN: "90"
+        run: |
+          git config user.name "estudio-bot"
+          git config user.email "estudio-bot@users.noreply.github.com"
+          python scripts/estudio.py
+
+      - name: Guardar log da execução
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: estudio-${{ github.run_number }}
+          path: server.log
+          retention-days: 14

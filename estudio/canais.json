@@ -1,0 +1,13 @@
+{
+  "canais": [
+    {"id": "frutalandia", "nome": "Frutalândia", "raiz": "saidas", "fontes": ["saidas", "referencias", "rascunhos"],
+     "estilo": ""},
+    {"id": "biblia-sonora", "nome": "Bíblia Sonora", "raiz": "canais/biblia-sonora", "fontes": ["canais/biblia-sonora"]},
+    {"id": "arquivo-real", "nome": "Arquivo Real", "raiz": "canais/arquivo-real", "fontes": ["canais/arquivo-real"]},
+    {"id": "mundo-curioso", "nome": "Mundo Curioso", "raiz": "canais/mundo-curioso", "fontes": ["canais/mundo-curioso"]},
+    {"id": "idy-e-otta", "nome": "Idy e Otta", "raiz": "canais/idy-e-otta", "fontes": ["canais/idy-e-otta"]},
+    {"id": "voce-sobreviveria", "nome": "Você Sobreviveria", "raiz": "canais/voce-sobreviveria", "fontes": ["canais/voce-sobreviveria"]},
+    {"id": "nova-sintonia", "nome": "Nova Sintonia", "raiz": "canais/nova-sintonia", "fontes": ["canais/nova-sintonia"]},
+    {"id": "alicia", "nome": "Alícia", "raiz": "canais/alicia", "fontes": ["canais/alicia"]}
+  ]
+}
