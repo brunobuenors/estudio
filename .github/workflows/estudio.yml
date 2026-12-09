@@ -66,6 +66,10 @@ jobs:
           git config user.email "estudio-bot@users.noreply.github.com"
           python scripts/estudio.py
 
+      - name: Mostrar erros do gerador
+        if: always()
+        run: grep -aE "AgnesImage\]" server.log | grep -aiE "error|HTTP [45]" | tail -10 || true
+
       - name: Guardar log da execução
         if: always()
         uses: actions/upload-artifact@v4
