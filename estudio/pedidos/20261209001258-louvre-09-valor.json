@@ -1,7 +1,7 @@
 {
   "id": "20261209001258-louvre-09-valor",
   "criado": "2026-12-09 00:12:58",
-  "status": "gerando",
+  "status": "pronto",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "louvre-anime",
@@ -9,5 +9,7 @@
   "prompt": "Dark anime illustration, detailed Japanese anime art style, cinematic lighting, vertical composition, high detail, no text, no letters. An empty glass display case in a gilded palace gallery, soft spotlight on the empty velvet stands where jewels used to be, melancholic mood.",
   "tamanho": "768x1344",
   "referencias": [],
-  "inicio": "2026-12-09 03:15"
+  "inicio": "2026-12-09 03:15",
+  "saida": "canais/arquivo-real/louvre-anime/20261209-0316-louvre-09-valor.png",
+  "fim": "2026-12-09 03:16"
 }
