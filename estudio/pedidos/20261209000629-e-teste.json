@@ -1,7 +1,7 @@
 {
   "id": "20261209000629-e-teste",
   "criado": "2026-12-09 00:06:29",
-  "status": "gerando",
+  "status": "pronto",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "anime-teste",
@@ -9,5 +9,7 @@
   "prompt": "Anime illustration of a brass bell on a wooden post at dusk, vertical composition.",
   "tamanho": "768x1344",
   "referencias": [],
-  "inicio": "2026-12-09 03:07"
+  "inicio": "2026-12-09 03:07",
+  "saida": "canais/arquivo-real/anime-teste/20261209-0307-teste-diagnostico.png",
+  "fim": "2026-12-09 03:07"
 }
