@@ -1,7 +1,7 @@
 {
   "id": "20261209001258-louvre-01-abertura",
   "criado": "2026-12-09 00:12:58",
-  "status": "gerando",
+  "status": "pronto",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "louvre-anime",
@@ -9,5 +9,7 @@
   "prompt": "Dark anime illustration, detailed Japanese anime art style, cinematic lighting, vertical composition, high detail, no text, no letters. The Louvre glass pyramid in Paris on a bright morning, crowds of tourists, a sparkling royal diamond tiara glowing in the foreground, mysterious mood.",
   "tamanho": "768x1344",
   "referencias": [],
-  "inicio": "2026-12-09 03:13"
+  "inicio": "2026-12-09 03:13",
+  "saida": "canais/arquivo-real/louvre-anime/20261209-0314-louvre-01-abertura.png",
+  "fim": "2026-12-09 03:14"
 }
