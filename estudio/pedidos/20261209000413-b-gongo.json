@@ -1,7 +1,7 @@
 {
   "id": "20261209000413-b-gongo",
   "criado": "2026-12-09 00:04:13",
-  "status": "fila",
+  "status": "gerando",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "anime-teste",
@@ -9,5 +9,6 @@
   "prompt": "Anime illustration, Japanese anime art style, moody cinematic lighting. Night under a crescent moon in an old 19th-century churchyard. A small brass bell hangs on a wooden post beside a patch of fresh earth; a long rope runs from the bell down into the ground. Moonlight, soft fog, earthy browns and cool blues, mysterious atmosphere, vertical composition, high detail.",
   "negativo": "text, watermark",
   "tamanho": "768x1344",
-  "referencias": []
+  "referencias": [],
+  "inicio": "2026-12-09 03:05"
 }
