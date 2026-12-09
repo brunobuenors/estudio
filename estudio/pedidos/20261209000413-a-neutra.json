@@ -1,7 +1,7 @@
 {
   "id": "20261209000413-a-neutra",
   "criado": "2026-12-09 00:04:13",
-  "status": "fila",
+  "status": "gerando",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "anime-teste",
@@ -9,5 +9,6 @@
   "prompt": "Anime illustration, Japanese anime art style, cinematic lighting. A young man with black hair holding an old brass hand bell in a quiet village street at dusk, vertical composition, high detail.",
   "negativo": "text, watermark",
   "tamanho": "768x1344",
-  "referencias": []
+  "referencias": [],
+  "inicio": "2026-12-09 03:05"
 }
