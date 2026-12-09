@@ -1,12 +1,13 @@
 {
   "id": "20261209001258-louvre-08-coroa",
   "criado": "2026-12-09 00:12:58",
-  "status": "fila",
+  "status": "gerando",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "louvre-anime",
   "titulo": "louvre 08-coroa",
   "prompt": "Dark anime illustration, detailed Japanese anime art style, cinematic lighting, vertical composition, high detail, no text, no letters. A dented jeweled imperial crown covered in small diamonds and gold eagles lying alone on a cobblestone sidewalk, dramatic close-up, shallow depth of field.",
   "tamanho": "768x1344",
-  "referencias": []
+  "referencias": [],
+  "inicio": "2026-12-09 03:15"
 }
