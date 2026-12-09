@@ -1,12 +1,13 @@
 {
   "id": "20261209001803-anime-13-pedras",
   "criado": "2026-12-09 00:18:03",
-  "status": "fila",
+  "status": "gerando",
   "tipo": "imagem",
   "canal": "arquivo-real",
   "pasta": "louvre-anime2",
   "titulo": "anime 13-pedras",
   "prompt": "2D anime screenshot, hand-drawn Japanese anime film style, cel shading, clean bold line art, flat anime colors, dramatic anime lighting, vertical composition, no text, no letters, no logos. Loose emeralds, sapphires and diamonds scattered on a dark wooden table under a single lamp, a jeweler's loupe beside them, mysterious mood.",
   "tamanho": "768x1344",
-  "referencias": []
+  "referencias": [],
+  "inicio": "2026-12-09 03:22"
 }
